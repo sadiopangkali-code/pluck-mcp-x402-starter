@@ -1,0 +1,236 @@
+{
+  "generatedAt": "2026-12-09T10:03:15.826Z",
+  "source": "https://plucklive.com",
+  "note": "Every entry below is a real response captured live from plucklive.com by this script. Paid x402 endpoints return HTTP 402 without payment; no money was spent.",
+  "freeHookScores": [
+    {
+      "hook": "Stop buying bitter matcha, this one tastes like dessert",
+      "product": "Ceremonial matcha",
+      "result": {
+        "score": 1.96,
+        "verdict": "strong",
+        "probabilities": {
+          "0": 0.04229082165765521,
+          "1": 0.21243320750084355,
+          "2": 0.4922019112666255,
+          "3": 0.25307405957487555
+        },
+        "engine": "gemini-decision-1",
+        "latencyMs": 196
+      }
+    },
+    {
+      "hook": "I tried this serum for 7 days and my skin has never looked like this",
+      "product": "Vitamin C serum",
+      "result": {
+        "score": 1.4,
+        "verdict": "average",
+        "probabilities": {
+          "0": 0.1558037515957296,
+          "1": 0.3971680768605448,
+          "2": 0.3335419196808179,
+          "3": 0.11348625186290766
+        },
+        "engine": "gemini-decision-1",
+        "latencyMs": 171
+      }
+    }
+  ],
+  "mcp": {
+    "initialize": {
+      "protocolVersion": "2025-03-26",
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "serverInfo": {
+        "name": "pluck-mcp",
+        "version": "1.2.0"
+      }
+    },
+    "tools": [
+      "extract_url_markdown",
+      "detect_store_tech_stack",
+      "classify_buyer_intent",
+      "audit_seo_geo_meta",
+      "verify_email",
+      "inspect_domain_intel",
+      "inspect_github_repo",
+      "extract_reddit_thread",
+      "extract_shopify_product",
+      "check_tiktok_compliance",
+      "score_tiktok_hook",
+      "generate_tiktok_script",
+      "generate_objection_replies",
+      "audit_product_url",
+      "ask_product_host",
+      "list_live_drops"
+    ]
+  },
+  "agentCard": {
+    "name": "Pluck Live Commerce & Web Intel Agent",
+    "version": "1.2.0",
+    "url": "https://plucklive.com/api/mcp",
+    "paymentRails": [
+      "x402-v2-base-usdc",
+      "tempo-mpp-ousd-usdce",
+      "pluck-pro-api-key"
+    ]
+  },
+  "x402": {
+    "manifest": {
+      "x402Version": 2,
+      "provider": "Pluck",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xF6e3166Bf52751813215A0e2BF2f96B6f7DdC228",
+      "facilitator": "https://facilitator.payai.network",
+      "paymentProtocols": [
+        "x402-v2",
+        "mpp"
+      ]
+    },
+    "domainIntelChallenge": {
+      "status": 402,
+      "body": {
+        "x402Version": 2,
+        "error": "Payment Required via x402 v2 (Base USDC) or pass x-pluck-key header.",
+        "resource": {
+          "url": "https://plucklive.com/api/x402/domain-intel?domain=plucklive.com",
+          "method": "GET",
+          "description": "Deterministic domain intelligence: DNS A/MX/NS, SPF/DMARC records, DNS provider & live HTTPS headers ($0.002 Base USDC)",
+          "mimeType": "application/json",
+          "tags": [
+            "DNS",
+            "Security",
+            "Domain",
+            "Data"
+          ],
+          "serviceName": "Pluck"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xF6e3166Bf52751813215A0e2BF2f96B6f7DdC228",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "queryParams": {
+                  "domain": "plucklive.com"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "domain": "plucklive.com",
+                  "httpsReachable": true,
+                  "httpStatus": 200,
+                  "dnsProvider": "Njalla",
+                  "hasSpf": true,
+                  "hasDmarc": false,
+                  "securityScore": 75,
+                  "latencyMs": 180
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": [
+                "input"
+              ],
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {
+                        "domain": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ]
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "json"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "domain": {
+                          "type": "string"
+                        },
+                        "httpsReachable": {
+                          "type": "boolean"
+                        },
+                        "httpStatus": {
+                          "type": "number"
+                        },
+                        "dnsProvider": {
+                          "type": "string"
+                        },
+                        "hasSpf": {
+                          "type": "boolean"
+                        },
+                        "hasDmarc": {
+                          "type": "boolean"
+                        },
+                        "securityScore": {
+                          "type": "number"
+                        },
+                        "latencyMs": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paidCall": {
+    "skipped": true,
+    "reason": "PLUCK_API_KEY not set, no payment attempted"
+  }
+}
