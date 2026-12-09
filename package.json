@@ -1,0 +1,1 @@
+{"description":"Starter template: Pluck MCP server + x402 ecommerce and TikTok Shop agent APIs (Base USDC / Tempo MPP)","engines":{"node":">=18"},"keywords":["pluck","mcp","x402","tiktok-shop","ecommerce","agent"],"license":"MIT","name":"pluck-mcp-x402-starter","scripts":{"demo":"node examples/run-live.js","start":"node examples/run-live.js"},"type":"module","version":"1.0.0"}
